@@ -9,6 +9,10 @@ public class restart_bg implements Screen {
     MyGdxgame myGdxGame;
     back_rt Back_rt;
     Button butt, butt_2;
+    pointcounter pointCounter;
+    restart_bg (MyGdxgame myGdxGame){
+        this.myGdxGame = myGdxGame;
+    }
 
 
     @Override
@@ -20,13 +24,16 @@ public class restart_bg implements Screen {
 
     @Override
     public void render(float delta) {
+
         ScreenUtils.clear(1, 0, 0, 1);
         myGdxGame.camera.update();
+        myGdxGame.batch.begin();
         Back_rt.draw(myGdxGame.batch);
         Back_rt.move();
         butt.draw(myGdxGame.batch);
         butt_2.draw(myGdxGame.batch);
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
+        myGdxGame.batch.end();
     }
 
     @Override

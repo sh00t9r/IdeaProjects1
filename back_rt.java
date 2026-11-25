@@ -14,8 +14,10 @@ public class back_rt {
         texture = new Texture("restart_bg.png");
     }
     void draw(Batch batch) {
+        //batch.begin();
         batch.draw(texture, texture1X, 0,with_scr ,heigh_scr);
         batch.draw(texture, texture1X+with_scr, 0,with_scr ,heigh_scr);
+        //batch.end();
     }
     void move(){
         texture1X -=1;

@@ -38,8 +38,10 @@ public Button(int x, int y, String text) {
     textY = y + (buttonHeight + textHeight) / 2;
 }
     public void draw(Batch batch) {
+        //batch.begin();
         batch.draw(texture, x, y, buttonWidth, buttonHeight);
         font.draw(batch, text, textX, textY);
+        //batch.end();
     }
 
     public void dispose() {

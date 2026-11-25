@@ -1,6 +1,7 @@
 package ru.samsa;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 import java.util.Random;
@@ -8,12 +9,13 @@ import java.util.Random;
 public class screenGame implements Screen {
 
     MyGdxgame myGdxGame;
+    life_counter Life;
     Bird bird;
     pointcounter pointCounter;
     backframe Backframe;
     Tier tiers[];
     boolean lose;
-    int pts = 0;
+    int pts = 0, countOflifes = 3;
 
 
     screenGame(MyGdxgame myGdxGame) {
@@ -30,8 +32,9 @@ public class screenGame implements Screen {
 
     @Override
     public void show() {
-        pointCounter = new pointcounter(500, 700);
-        Backframe = new backframe();
+        pointCounter = new pointcounter(200, 700);
+        Backframe = new backframe(myGdxGame);
+        Life = new life_counter(600,700);
     }
 
     @Override
@@ -65,6 +68,11 @@ public class screenGame implements Screen {
             }
             if(tier.ishit(bird)){
                 System.out.println("hit");
+                countOflifes -=1;
+                if (countOflifes==0) {
+    myGdxGame.Restart_bg.pointCounter = pointCounter;
+    myGdxGame.setScreen(myGdxGame.Restart_bg);
+                }
             }
 //            int y2 = tier.y+574+tier.d;
 //            if (!(bird.y >tier.y+574) && !(bird.y+bird.height<y2)){
@@ -74,7 +82,7 @@ public class screenGame implements Screen {
 
         }
         Backframe.move();
-
+        Life.draw(myGdxGame.batch,countOflifes);
         pointCounter.draw(myGdxGame.batch, pts);
         myGdxGame.batch.end();
     }

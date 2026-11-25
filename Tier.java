@@ -61,6 +61,7 @@ public class Tier {
         int gapy = d/2+ this.y+this.height;
 
         if ((bird.x<=this.x+this.width && bird.x+bird.width>=this.x && bird.y<gapy) || (bird.x<=this.x+this.width && bird.x+bird.width>=this.x && bird.y>gapy)){
+            this.x = this.x+this.width;
            return true;
           }
         else {
