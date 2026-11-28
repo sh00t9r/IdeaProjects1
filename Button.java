@@ -37,6 +37,10 @@ public Button(int x, int y, String text) {
     textX = x + (buttonWidth - textWidth) / 2;
     textY = y + (buttonHeight + textHeight) / 2;
 }
+    public boolean isHit(int tx, int ty) {
+        return tx >= x && tx <= x + buttonWidth && ty >= y && ty <= y + buttonHeight;
+    }
+
     public void draw(Batch batch) {
         //batch.begin();
         batch.draw(texture, x, y, buttonWidth, buttonHeight);

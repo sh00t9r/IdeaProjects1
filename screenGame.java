@@ -69,7 +69,7 @@ public class screenGame implements Screen {
             if(tier.ishit(bird)){
                 System.out.println("hit");
                 countOflifes -=1;
-                if (countOflifes==0) {
+                if (countOflifes<=0) {
     myGdxGame.Restart_bg.pointCounter = pointCounter;
     myGdxGame.setScreen(myGdxGame.Restart_bg);
                 }
