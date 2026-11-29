@@ -32,7 +32,7 @@ public class Tier {
 
     void move() {
         x -=1;
-        if (x<0){
+        if (x<-(x+width)){
             x = 2550;
             ispointrecived = true;
         }
@@ -60,9 +60,9 @@ public class Tier {
     public boolean ishit(Bird bird){
         int gapy = d/2+ this.y+this.height;
 
-        if ((bird.x<=this.x+this.width && bird.x+bird.width>=this.x && bird.y<gapy) || (bird.x<=this.x+this.width && bird.x+bird.width>=this.x && bird.y>gapy)){
+        if ((bird.x<=this.x+this.width && bird.x+bird.width>=this.x && bird.y<gapy)){
             this.x = this.x+this.width;
-           return true;
+            return true;
           }
         else {
             return false;

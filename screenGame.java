@@ -71,6 +71,9 @@ public class screenGame implements Screen {
                 countOflifes -=1;
                 if (countOflifes<=0) {
     myGdxGame.Restart_bg.pointCounter = pointCounter;
+    countOflifes = 3;
+    bird.y = 400;
+    pts = 0;
     myGdxGame.setScreen(myGdxGame.Restart_bg);
                 }
             }
