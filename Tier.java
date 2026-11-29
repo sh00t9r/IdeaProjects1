@@ -17,7 +17,7 @@ public class Tier {
     int frameCounter;
     Texture trubatexture, Trubatexture;
 
-    public Tier(int x, int y) {
+    public Tier(int x, int y,int height,int width,int speed) {
         this.x = x;
         this.y = y;
         this.speed = speed;
@@ -32,7 +32,9 @@ public class Tier {
 
     void move() {
         x -=1;
-        if (x<-(x+width)){
+        if (x<-(width)){
+            //System.out.println("x=",x,"width=",width);
+            System.out.println("x=" + x + ", width=" + width);
             x = 2550;
             ispointrecived = true;
         }
@@ -61,7 +63,7 @@ public class Tier {
         int gapy = d/2+ this.y+this.height;
 
         if ((bird.x<=this.x+this.width && bird.x+bird.width>=this.x && bird.y<gapy)){
-            this.x = this.x+this.width;
+            bird.x = bird.x-bird.width;
             return true;
           }
         else {

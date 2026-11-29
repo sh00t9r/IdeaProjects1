@@ -22,10 +22,10 @@ public class screenGame implements Screen {
         Random r = new Random();
         lose = false;
         this.myGdxGame = myGdxGame;
-        bird = new Bird(0, 400, 5, 150, 120);
+        bird = new Bird(300, 400, 5, 150, 120);
         tiers = new Tier[10];
         for (int i = 0; i < tiers.length; i++) {
-            tiers[i] = new Tier(i * 250 + 50, -200 + r.nextInt(50, 150));
+            tiers[i] = new Tier(i * 250 + 50, -200 + r.nextInt(50, 150),200,150,1);
         }
     }
 
