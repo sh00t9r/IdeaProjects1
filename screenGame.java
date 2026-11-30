@@ -46,6 +46,9 @@ public class screenGame implements Screen {
         bird.fly();
         for (Tier t : tiers) {
             t.move();
+            if (bird.x < 300){
+                bird.x += 0.1f +bird.speed;
+            }
         }
 
         ScreenUtils.clear(0.5F, 0.7F, 0.4F, 1);

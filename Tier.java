@@ -60,10 +60,11 @@ public class Tier {
      return false;
     }
     public boolean ishit(Bird bird){
-        int gapy = d/2+ this.y+this.height;
+        int gapy = d/4+ this.y+this.height;
 
-        if ((bird.x<=this.x+this.width && bird.x+bird.width>=this.x && bird.y<gapy)){
-            bird.x = bird.x-bird.width;
+        if ((bird.x>=this.x && bird.x+bird.width<=this.x+this.width && bird.y<gapy)){
+            bird.x -= bird.width+10;
+
             return true;
           }
         else {
